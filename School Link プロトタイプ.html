@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>School Link プロトタイプ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#EEF2F8;--card:#fff;--ink:#14213D;--sub:#5B6781;--line:#D9E0EC;--blue:#2B59FF;--blue-t:#E4EBFF;--yel:#FFB703;--yel-t:#FFF1C9;--red:#D9363E;--red-t:#FFE3E4;--grn:#16875B;--grn-t:#DDF3E8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1424;--card:#18213A;--ink:#EAF0FF;--sub:#9AA7C4;--line:#2A3556;--blue:#7C9BFF;--blue-t:#223163;--yel:#FFC63D;--yel-t:#4A3A10;--red:#FF7A80;--red-t:#4B2024;--grn:#4FD39A;--grn-t:#173D2F}}
+:root[data-theme="dark"]{--bg:#0E1424;--card:#18213A;--ink:#EAF0FF;--sub:#9AA7C4;--line:#2A3556;--blue:#7C9BFF;--blue-t:#223163;--yel:#FFC63D;--yel-t:#4A3A10;--red:#FF7A80;--red-t:#4B2024;--grn:#4FD39A;--grn-t:#173D2F}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;display:flex;justify-content:center;align-items:center;font-size:15px;line-height:1.6}
+.phone{width:100%;max-width:420px;height:100%;max-height:860px;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
+@media (min-width:500px){.phone{border:1px solid var(--line);border-radius:28px;height:min(860px,94vh)}}
+header{padding:16px 20px 8px;display:flex;justify-content:space-between;align-items:baseline}
+header h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.02em}
+header span{font-size:12px;color:var(--sub)}
+main{flex:1;overflow-y:auto;padding:4px 16px 16px}
+section{display:none}section.on{display:block}
+h2{font-size:15px;margin:18px 4px 8px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.hero{background:var(--blue);color:#fff;border-radius:20px;padding:18px;margin-bottom:6px}
+:root[data-theme="dark"] .hero{color:#0E1424}
+.hero b{font-size:34px;line-height:1.1}
+.hero small{display:block;opacity:.85}
+.row{display:flex;gap:8px;align-items:center}
+.sp{justify-content:space-between}
+.tag{font-size:12px;padding:2px 10px;border-radius:99px;background:var(--blue-t);color:var(--blue);white-space:nowrap}
+.tag.y{background:var(--yel-t);color:var(--ink)}.tag.g{background:var(--grn-t);color:var(--grn)}.tag.r{background:var(--red-t);color:var(--red)}
+.meta{font-size:13px;color:var(--sub);margin:4px 0 10px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:8px 16px;background:var(--blue);color:#fff;font-weight:700}
+:root[data-theme="dark"] button.pri{color:#0E1424}
+button.ghost{background:var(--blue-t);color:var(--blue)}
+button.done{background:var(--grn-t);color:var(--grn)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,nav button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.chip{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:6px 14px;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav{display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 4px 8px}
+nav button{background:none;color:var(--sub);padding:6px 0;font-size:10.5px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:10px}
+nav button i{font-style:normal;font-size:20px}
+nav button.on{color:var(--blue);font-weight:700}
+.chat{display:flex;flex-direction:column;gap:8px}
+.msg{max-width:80%;padding:8px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.msg small{display:block;font-size:11px;color:var(--sub)}
+.msg.me{align-self:flex-end;background:var(--blue-t);border-color:transparent}
+.sys{align-self:center;font-size:12px;padding:6px 12px;border-radius:12px;background:var(--red-t);color:var(--red);text-align:center}
+.sys.warn{background:var(--yel-t);color:var(--ink)}
+.bar{display:flex;gap:8px;margin-top:10px}
+input[type=text],textarea{flex:1;font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.opt{position:relative;overflow:hidden;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);margin-top:6px;padding:10px 12px}
+.opt .fill{position:absolute;inset:0 auto 0 0;background:var(--blue-t);z-index:0;transition:width .3s}
+.opt span{position:relative;z-index:1;display:flex;justify-content:space-between}
+.chk{display:flex;gap:12px;align-items:center}
+.chk input{width:22px;height:22px;accent-color:var(--blue)}
+.chk.d .t{text-decoration:line-through;color:var(--sub)}
+.back{background:none;color:var(--blue);padding:4px 0;margin-bottom:6px}
+.note{font-size:12px;color:var(--sub);text-align:center;margin:14px 0 4px}
+</style>
+</head>
+<body>
+<div class="phone">
+<header><h1>School Link</h1><span>青葉高校(サンプル)</span></header>
+<main>
+
+<section id="home" class="on">
+  <div class="hero"><small>文化祭まで</small><b>23日</b></div>
+  <h2>学校からのお知らせ</h2>
+  <div class="card"><div class="row sp"><b>期末考査の日程が決まりました</b><span class="tag y">公式</span></div><div class="meta">生徒会 ・ 今日</div></div>
+  <div class="card"><div class="row sp"><b>文化祭の企画申請は12/10まで</b><span class="tag y">公式</span></div><div class="meta">生徒会 ・ 昨日</div></div>
+  <h2>落とし物・忘れ物</h2>
+  <div class="card" id="lost"><div class="row sp"><div><b>黒い水筒</b><div class="meta" style="margin:0">体育館前 ・ 12/3 放課後</div></div><button class="ghost" onclick="solve(this)">解決済みにする</button></div></div>
+  <div class="card"><div class="row sp"><div><b>青い筆箱</b><div class="meta" style="margin:0">3階廊下 ・ 12/2 昼休み</div></div><button class="ghost" onclick="solve(this)">解決済みにする</button></div></div>
+</section>
+
+<section id="match">
+  <div class="chips" id="chips"></div>
+  <div id="posts"></div>
+  <div class="card"><b>募集を作る</b><div class="meta">日時・場所・人数・対象学年を入れて仲間を集めます。学校施設を使う活動は、生徒会の許可が必要です。</div><button class="ghost" onclick="toast(this,'このボタンは試作では動きません')">募集を作る</button></div>
+</section>
+
+<section id="group">
+  <div id="glist">
+    <h2>自動で入るグループ</h2>
+    <div class="card row sp"><b>2年A組</b><span class="tag g">自動</span></div>
+    <div class="card row sp"><b>バスケ部</b><span class="tag g">自動</span></div>
+    <div class="card row sp"><b>数学B(選択)</b><span class="tag g">自動</span></div>
+    <h2>自分たちで作ったグループ</h2>
+    <div class="card row sp" style="cursor:pointer" onclick="openChat()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')openChat()"><b>昼休みバスケ</b><span class="tag">3人</span></div>
+  </div>
+  <div id="gchat" hidden>
+    <button class="back" onclick="closeChat()">戻る</button>
+    <h2 style="margin-top:0">昼休みバスケ</h2>
+    <div class="card"><b>次はいつやる?</b>
+      <button class="opt" data-v="3"><i class="fill"></i><span>火曜 昼休み<em>3</em></span></button>
+      <button class="opt" data-v="1"><i class="fill"></i><span>木曜 昼休み<em>1</em></span></button>
+      <button class="opt" data-v="0"><i class="fill"></i><span>金曜 放課後<em>0</em></span></button>
+    </div>
+    <div class="chat" id="chat">
+      <div class="msg"><small>ハルト</small>体育館、火曜なら空いてるって</div>
+      <div class="msg"><small>ミオ</small>いいね、参加する!</div>
+    </div>
+    <div class="bar"><input type="text" id="inp" placeholder="メッセージを入力" aria-label="メッセージ"><button onclick="send()">送信</button></div>
+    <div class="note">投稿は送信前にAIが確認します。「うざい」「死ね」などの言葉で試せます。</div>
+  </div>
+</section>
+
+<section id="cal">
+  <h2>課題・提出物</h2>
+  <div id="tasks"></div>
+  <h2>学校行事</h2>
+  <div class="card row sp"><b>期末考査</b><span class="tag y">12/16</span></div>
+  <div class="card row sp"><b>文化祭</b><span class="tag y">12/27</span></div>
+</section>
+
+<section id="imp">
+  <h2>アンケート</h2>
+  <div class="card"><b>昼休みに体育館を開放してほしい?</b>
+    <div id="poll">
+      <button class="opt" data-v="41"><i class="fill"></i><span>はい<em>41</em></span></button>
+      <button class="opt" data-v="12"><i class="fill"></i><span>どちらでもよい<em>12</em></span></button>
+      <button class="opt" data-v="5"><i class="fill"></i><span>いいえ<em>5</em></span></button>
+    </div>
+  </div>
+  <h2>学校改善の提案</h2>
+  <div class="card"><textarea id="sug" rows="3" placeholder="こうなったらいい、を書いてみよう"></textarea>
+    <div class="meta">生徒会が意見を整理して、学校に届けます。</div>
+    <button onclick="suggest(this)">提案を送る</button></div>
+  <h2>匿名相談</h2>
+  <div class="card"><div class="meta" style="margin-top:0">先生に直接言いにくいことを、先生に相談できます。見られるのは担当の先生だけです。</div><button class="ghost" onclick="toast(this,'このボタンは試作では動きません')">相談する</button></div>
+</section>
+
+<section id="me">
+  <div class="card"><div class="row"><div style="font-size:40px">🦊</div><div><b style="font-size:18px">ミナト</b><div class="meta" style="margin:0">バスケ・ゲーム・ピアノ</div></div></div></div>
+  <h2>所属(学籍番号から自動で入力)</h2>
+  <div class="card"><div class="row sp"><span>学年・クラス</span><b>2年A組</b></div><hr style="border:0;border-top:1px solid var(--line)"><div class="row sp"><span>部活動</span><b>バスケ部</b></div><hr style="border:0;border-top:1px solid var(--line)"><div class="row sp"><span>選択授業</span><b>数学B</b></div></div>
+  <div class="card"><div class="row sp"><span>学籍番号</span><b>●●●●●</b></div><div class="meta" style="margin:6px 0 0">本人確認だけに使い、ほかの生徒には見えません。</div></div>
+  <div class="card row sp"><span>ブロックした人</span><b>0人</b></div>
+</section>
+
+</main>
+<nav id="nav"></nav>
+</div>
+
+<script>
+var TABS=[["home","🏠","ホーム"],["match","🤝","マッチング"],["group","💬","グループ"],["cal","📅","カレンダー"],["imp","💡","学校改善"],["me","🙂","マイページ"]];
+var nav=document.getElementById("nav");
+TABS.forEach(function(t,i){var b=document.createElement("button");b.innerHTML="<i>"+t[1]+"</i>"+t[2];b.onclick=function(){go(t[0])};b.dataset.t=t[0];if(!i)b.className="on";nav.appendChild(b)});
+function go(id){document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===id)});nav.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.t===id)});document.querySelector("main").scrollTop=0}
+function toast(btn,t){var o=btn.textContent;btn.textContent=t;btn.disabled=true;setTimeout(function(){btn.textContent=o;btn.disabled=false},1600)}
+function solve(b){b.textContent="解決済み";b.className="done";b.disabled=true}
+
+var POSTS=[["スポーツ","昼休みにバスケやろう","12/8(月) 昼休み ・ 体育館 ・ 募集あと3人 ・ 全学年",3],["勉強","数学Bを一緒に勉強したい","12/9(火) 放課後 ・ 図書室 ・ 募集あと2人 ・ 2年生",2],["趣味","ゲーム好きで集まろう","毎週金曜 昼休み ・ 教室 ・ 募集あと5人 ・ 全学年",5],["イベント","文化祭のステージ発表メンバー","12/10まで ・ 募集あと4人 ・ 生徒会の許可済み",4]];
+var cats=["すべて","スポーツ","勉強","趣味","イベント"],cur="すべて";
+function renderPosts(){
+  var c=document.getElementById("chips");c.innerHTML="";
+  cats.forEach(function(k){var b=document.createElement("button");b.className="chip"+(k===cur?" on":"");b.textContent=k;b.onclick=function(){cur=k;renderPosts()};c.appendChild(b)});
+  var p=document.getElementById("posts");p.innerHTML="";
+  POSTS.forEach(function(x,i){if(cur!=="すべて"&&x[0]!==cur)return;
+    var d=document.createElement("div");d.className="card";
+    d.innerHTML='<span class="tag">'+x[0]+'</span><div style="margin-top:6px"><b>'+x[1]+'</b></div><div class="meta">'+x[2].replace(/あと\d人/,"あと"+x[3]+"人")+'</div>';
+    var b=document.createElement("button");b.className=x.joined?"done":"";b.textContent=x.joined?"参加する予定":"参加する";
+    b.onclick=function(){x.joined=!x.joined;x[3]+=x.joined?-1:1;renderPosts()};d.appendChild(b);p.appendChild(d)});
+}
+renderPosts();
+
+function openChat(){document.getElementById("glist").hidden=true;document.getElementById("gchat").hidden=false}
+function closeChat(){document.getElementById("glist").hidden=false;document.getElementById("gchat").hidden=true}
+function addMsg(cls,html){var m=document.createElement("div");m.className=cls;m.innerHTML=html;document.getElementById("chat").appendChild(m)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var BAN=["死ね","消えろ","きもい"],SOFT=["うざい","むかつく","だるい","ださい"];
+function send(){
+  var i=document.getElementById("inp"),v=i.value.trim();if(!v)return;
+  if(BAN.some(function(w){return v.indexOf(w)>-1})){addMsg("sys","この投稿は送れません。内容を管理者(先生)が確認します。");i.value="";return}
+  if(SOFT.some(function(w){return v.indexOf(w)>-1})){addMsg("sys warn","相手が傷つく言葉かもしれません。言い方を変えて、もう一度送ってみませんか?");return}
+  addMsg("msg me",esc(v));i.value="";
+}
+document.getElementById("inp").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.isComposing)send()});
+
+function bindPoll(box){
+  var opts=box.querySelectorAll(".opt"),voted=false;
+  function draw(){var tot=0;opts.forEach(function(o){tot+=+o.dataset.v});opts.forEach(function(o){o.querySelector(".fill").style.width=(voted?(+o.dataset.v/tot*100):0)+"%";o.querySelector("em").textContent=o.dataset.v+(voted?"票":"")})}
+  opts.forEach(function(o){o.onclick=function(){if(voted)return;voted=true;o.dataset.v=+o.dataset.v+1;draw()}});
+  draw();
+}
+document.querySelectorAll("#gchat .card,#poll").forEach(function(b){if(b.querySelector(".opt"))bindPoll(b)});
+
+var TASKS=[["数学B 小テスト","12/8(月)"],["英語 レポート提出","12/9(火)"],["物理 ワーク p.42〜50","12/12(金)"]];
+var tw=document.getElementById("tasks");
+TASKS.forEach(function(t){var d=document.createElement("div");d.className="card chk";d.innerHTML='<input type="checkbox" aria-label="完了"><div class="t"><b>'+t[0]+'</b><div class="meta" style="margin:0">'+t[1]+' ・ 前日の夕方に通知</div></div>';
+  d.querySelector("input").onchange=function(e){d.classList.toggle("d",e.target.checked)};tw.appendChild(d)});
+
+function suggest(b){var t=document.getElementById("sug");if(!t.value.trim()){toast(b,"内容を入力してください");return}t.value="";toast(b,"生徒会に届けました")}
+</script>
+</body>
+</html>
